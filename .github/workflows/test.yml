@@ -22,7 +22,9 @@ jobs:
         channel: [stable, unstable, nightly]
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run hello-world task
         id: run-task
@@ -49,7 +51,9 @@ jobs:
         channel: [stable, unstable]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run hello-env task with the variable allowed
         uses: ./
@@ -77,7 +81,7 @@ jobs:
       # hooks decision to make. Unstable only, where min gates project hooks.
       - name: Declare a project lifecycle hook
         run: |
-          printf '\n[[session.lifecycle_hooks]]\non_activate = { type = "inline", value = "echo run-task hook" }\n' >> minimal.toml
+          printf '\n[[defaults.task.lifecycle_hooks]]\non_activate = { type = "inline", value = "echo run-task hook" }\n' >> minimal.toml
 
       - name: Run hello-world task
         id: run
@@ -119,7 +123,9 @@ jobs:
     name: failing task fails the step
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run a task that does not exist
         id: missing
