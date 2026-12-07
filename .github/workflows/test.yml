@@ -81,7 +81,7 @@ jobs:
       # hooks decision to make. Unstable only, where min gates project hooks.
       - name: Declare a project lifecycle hook
         run: |
-          printf '\n[[defaults.session.lifecycle_hooks]]\non_activate = { type = "inline", value = "echo run-task hook" }\n' >> minimal.toml
+          printf '\n[[defaults.task.lifecycle_hooks]]\non_activate = { type = "inline", value = "echo run-task hook" }\n' >> minimal.toml
 
       - name: Run hello-world task
         id: run
