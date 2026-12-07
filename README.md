@@ -67,8 +67,9 @@ an uploaded **copy** of the checkout, so:
    carry across runs ([gominimal/minimal#1729](https://github.com/gominimal/minimal/issues/1729)).
 
 The action resolves the channel pointer at `storage.googleapis.com/minimal-one/<channel>`
-for its `version` output and installs through `go.minimal.dev/<channel>`, the
-same installer users run.
+for its `version` output and installs through `go.minimal.dev/<channel>/ci`, the
+same installer users run. The `ci` path segment counts these fetches apart from
+installs by people.
 
 ## Known-supported runners
 

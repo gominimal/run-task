@@ -89,13 +89,15 @@ runs:
         echo "version=$version" >> "$GITHUB_OUTPUT"
 
         # ---- install min + minimald with the release installer ----
+        # The `/ci` origin segment serves the same script and counts the fetch
+        # as a CI install rather than one by a person.
         # The installer resolves the same channel pointer, verifies every
         # component against the version's manifest, and installs to
         # ~/.local/bin. No terminal: it neither prompts nor runs
         # `min finalize-install` (the userns sysctl above is the one part of
         # that we need).
         installer="$RUNNER_TEMP/minimal-install.sh"
-        fetch "$INSTALLER/$INPUT_CHANNEL" "$installer"
+        fetch "$INSTALLER/$INPUT_CHANNEL/ci" "$installer"
         MINIMAL_INSTALL_PLAIN=1 sh "$installer" </dev/null
         bin="${MINIMAL_BIN:-$HOME/.local/bin}"
         export PATH="$bin:$PATH"
